@@ -6,7 +6,7 @@ import pandas as pd
 from fastapi import FastAPI
 from sqlalchemy import text
 
-from p5.database import engine
+from p5.database import get_engine
 from p5.schemas import PredictionRequest
 
 app = FastAPI(
@@ -37,7 +37,7 @@ def predict(data: PredictionRequest):
 
     prediction = float(model.predict(df)[0])
 
-    with engine.begin() as conn:
+    with get_engine().begin() as conn:
         building_result = conn.execute(
             text(
                 """
